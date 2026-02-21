@@ -64,8 +64,8 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     }
 
     try {
-      // const userData = await AuthService.getProfile();
-      // setUser(userData);
+      const userData = await AuthService.getProfile();
+      setUser(userData);
     } catch (err) {
       AuthService.clearTokens();
       setUser(null);
@@ -89,6 +89,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       }
 
       AuthService.setTokens(response.token);
+      AuthService.setUser(response.user);
       setUser(response.user);
 
       // Show success toast

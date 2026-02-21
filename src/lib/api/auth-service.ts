@@ -5,16 +5,18 @@ export interface LoginRequest {
   password: string;
 }
 
+interface User {
+  id: number;
+  name: string;
+  email: string;
+  email_verified_at: string;
+  created_at: string;
+  updated_at: string;
+}
+
 export interface LoginResponse {
   token: string;
-  user: {
-    id: number;
-    name: string;
-    email: string;
-    email_verified_at: string;
-    created_at: string;
-    updated_at: string;
-  };
+  user: User;
 }
 
 export interface ApiError {
@@ -41,15 +43,25 @@ export class AuthService {
     this.clearTokens();
   }
 
-  static async getProfile(): Promise<LoginResponse["user"]> {
-    const response = await apiClient.get("/auth/profile");
-    return response.data;
+  // Token management
+
+  static getProfile(): User | null {
+    if (typeof window !== "undefined") {
+      const user = localStorage.getItem("user");
+      return user ? JSON.parse(user) : null;
+    }
+    return null;
   }
 
-  // Token management
   static setTokens(accessToken: string): void {
     if (typeof window !== "undefined") {
       localStorage.setItem("accessToken", accessToken);
+    }
+  }
+
+  static setUser(user: User): void {
+    if (typeof window !== "undefined") {
+      localStorage.setItem("user", JSON.stringify(user));
     }
   }
 
