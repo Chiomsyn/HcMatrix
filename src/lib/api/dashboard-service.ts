@@ -36,7 +36,7 @@ export const useEmployees = (params: FilterEmployeesParams = {}) => {
     select: (data) => {
       if (data.success) {
         return {
-          patients: Array.isArray(data.data)
+          employees: Array.isArray(data.data)
             ? data.data
             : data.data?.data || [],
           meta: data.meta || {
