@@ -121,7 +121,7 @@ export default function Sidebar({
       {/* Header with Logo and Close button for mobile */}
       <div className="p-4 border-b border-gray-200 flex items-center justify-between">
         <div className="flex items-center gap-2">
-          {!collapsed && isMobile && (
+          {(!collapsed || isMobile) && (
             <Image
               src={"/images/logo.png"}
               height={40}
