@@ -1,35 +1,22 @@
-// components/dashboard/sidebar.tsx
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   LayoutDashboard,
   Users,
-  UserPlus,
   Calendar,
-  Bed,
-  Package,
-  PlusCircle,
-  Pill,
-  ClipboardList,
-  Library,
-  Stethoscope,
-  Activity,
+  DollarSign,
+  Clock,
+  ChartColumn,
+  LucideLuggage,
   FileText,
   Settings,
   LogOut,
   ChevronLeft,
   ChevronRight,
-  Home,
-  AlertCircle,
-  Bell,
-  Search,
-  DollarSign,
-  Clock,
-  ChartColumn,
-  LucideLuggage,
+  X,
 } from "lucide-react";
 import { useAuth } from "@/contexts/auth-context";
 import { toast } from "sonner";
@@ -88,8 +75,19 @@ const navigation = [
   },
 ];
 
-export default function Sidebar() {
-  const [collapsed, setCollapsed] = useState(false);
+interface SidebarProps {
+  collapsed: boolean;
+  onCollapse: (collapsed: boolean) => void;
+  isMobile: boolean;
+  onMobileClose?: () => void;
+}
+
+export default function Sidebar({
+  collapsed,
+  onCollapse,
+  isMobile,
+  onMobileClose,
+}: SidebarProps) {
   const { user, logout } = useAuth();
   const pathname = usePathname();
 
@@ -98,6 +96,9 @@ export default function Sidebar() {
   const handleLogout = async () => {
     try {
       await logout();
+      if (isMobile && onMobileClose) {
+        onMobileClose();
+      }
     } catch (error) {
       toast.error("Logout failed", {
         description: "Please try again",
@@ -105,27 +106,37 @@ export default function Sidebar() {
     }
   };
 
+  const handleLinkClick = () => {
+    if (isMobile && onMobileClose) {
+      onMobileClose();
+    }
+  };
+
   return (
     <div
-      className={`flex flex-col h-screen bg-white border-r border-gray-200 transition-all duration-300 ${collapsed ? "w-20" : "w-64"}`}
+      className={`flex flex-col h-screen bg-white border-r border-gray-200 transition-all duration-300 ${
+        collapsed ? "w-20" : "w-64"
+      }`}
     >
-      {/* Logo */}
-      <div className="p-6 border-b border-gray-200">
-        <div className="flex items-center gap-3">
-          <Image
-            src={"/images/logo.png"}
-            height={5000}
-            width={5000}
-            alt="logo"
-            className="w-40.5 h-8 object-contain self-center"
-          />
-          {!collapsed && (
+      {/* Header with Logo and Close button for mobile */}
+      <div className="p-4 border-b border-gray-200 flex items-center justify-between">
+        <div className="flex items-center gap-2">
+          {!collapsed && isMobile && (
+            <Image
+              src={"/images/logo.png"}
+              height={40}
+              width={120}
+              alt="logo"
+              className="h-8 w-auto object-contain"
+            />
+          )}
+          {collapsed && !isMobile && (
             <Image
               src={"/images/logo1.png"}
-              height={5000}
-              width={5000}
+              height={40}
+              width={60}
               alt="logo"
-              className="w-16 h-8 object-contain self-center"
+              className="h-8 w-auto object-contain"
             />
           )}
         </div>
@@ -144,9 +155,10 @@ export default function Sidebar() {
                   <Link
                     key={link.name}
                     href={link.route}
-                    className={`flex items-center gap-3 px-6 py-3 mx-2 rounded-lg transition-colors duration-200 ${
+                    onClick={handleLinkClick}
+                    className={`flex items-center gap-3 px-4 py-3 mx-2 rounded-lg transition-colors duration-200 ${
                       isActive
-                        ? "bg-blue-50 text-pri-main font-medium"
+                        ? "bg-blue-50 text-blue-600 font-medium"
                         : "text-gray-700 hover:bg-gray-50 hover:text-gray-900"
                     }`}
                   >
@@ -155,7 +167,7 @@ export default function Sidebar() {
                     >
                       {link.icon}
                     </div>
-                    {!collapsed && (
+                    {(!collapsed || isMobile) && (
                       <span className="text-sm font-medium">{link.name}</span>
                     )}
                   </Link>
@@ -165,14 +177,18 @@ export default function Sidebar() {
           </div>
         ))}
 
-        {!collapsed && (
-          <div className="border-t border-gray-200 pt-10">
-            <div className="bg-blue-50 p-3 mx-3 rounded border border-blue-200">
-              <h2 className="font-semibold">Need Help?</h2>
-              <p className="text-xs text-gray-600">
+        {/* Help Section - Only show when not collapsed or on mobile */}
+        {(!collapsed || isMobile) && (
+          <div className="border-t border-gray-200 pt-6 mt-4">
+            <div className="bg-blue-50 p-4 mx-3 rounded-lg border border-blue-200">
+              <h3 className="font-semibold text-sm">Need Help?</h3>
+              <p className="text-xs text-gray-600 mt-1">
                 Contact HR support for assistance
               </p>
-              <Button className="bg-white text-pri-main shadow-none mt-1 mb-3 font-normal w-full">
+              <Button
+                className="bg-white text-blue-600 shadow-none mt-3 font-normal w-full hover:bg-gray-50"
+                size="sm"
+              >
                 Contact Support
               </Button>
             </div>
@@ -180,31 +196,35 @@ export default function Sidebar() {
         )}
       </div>
 
-      {/* Collapse Button */}
-      <div className="p-4 border-t border-gray-200">
-        <button
-          onClick={() => setCollapsed(!collapsed)}
-          className="flex items-center justify-center w-full p-2 text-gray-600 hover:text-gray-900 hover:bg-gray-50 rounded-lg transition-colors duration-200"
-        >
-          {collapsed ? (
-            <ChevronRight className="w-5 h-5" />
-          ) : (
-            <>
-              <ChevronLeft className="w-5 h-5 mr-2" />
-              <span className="text-sm">Collapse</span>
-            </>
-          )}
-        </button>
-      </div>
+      {/* Desktop Collapse Button - Hidden on mobile */}
+      {!isMobile && (
+        <div className="p-4 border-t border-gray-200">
+          <button
+            onClick={() => onCollapse(!collapsed)}
+            className="flex items-center justify-center w-full p-2 text-gray-600 hover:text-gray-900 hover:bg-gray-50 rounded-lg transition-colors duration-200"
+          >
+            {collapsed ? (
+              <ChevronRight className="w-5 h-5" />
+            ) : (
+              <>
+                <ChevronLeft className="w-5 h-5 mr-2" />
+                <span className="text-sm">Collapse</span>
+              </>
+            )}
+          </button>
+        </div>
+      )}
 
       {/* Logout Button */}
       <div className="p-4 border-t border-gray-200">
         <button
           onClick={handleLogout}
-          className="flex items-center justify-center gap-3 w-full p-3 text-red-600 hover:bg-red-50 rounded-lg transition-colors duration-200"
+          className={`flex items-center ${collapsed && !isMobile ? "justify-center" : "justify-center gap-3"} w-full p-3 text-red-600 hover:bg-red-50 rounded-lg transition-colors duration-200`}
         >
           <LogOut className="w-5 h-5" />
-          {!collapsed && <span className="text-sm font-medium">Logout</span>}
+          {(!collapsed || isMobile) && (
+            <span className="text-sm font-medium">Logout</span>
+          )}
         </button>
       </div>
     </div>

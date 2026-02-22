@@ -170,8 +170,18 @@ const EmployeesPage = () => {
           </div>
         </div>
 
-        <div className="flex items-center justify-between">
+        <div className="flex flex-col md:flex-row items-center justify-between">
           <div className="flex items-center gap-3 w-full">
+            {/* Search Bar */}
+            <div className="relative w-full max-w-lg bg-white border border-gray-50 rounded-md">
+              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+              <Input
+                placeholder={getSearchPlaceholder()}
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="pl-10 h-11"
+              />
+            </div>
             {/* Search Type Dropdown */}
             <div className="w-48">
               <Select
@@ -198,17 +208,6 @@ const EmployeesPage = () => {
                   ))}
                 </SelectContent>
               </Select>
-            </div>
-
-            {/* Search Bar */}
-            <div className="relative w-full max-w-lg bg-white border border-gray-50 rounded-md">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-              <Input
-                placeholder={getSearchPlaceholder()}
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="pl-10 h-11"
-              />
             </div>
           </div>
 
