@@ -27,6 +27,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/_components/ui/table";
+import { useRouter } from "next/navigation";
 
 enum employeestatus {
   ACTIVE = "active",
@@ -57,6 +58,8 @@ interface Employee {
 }
 
 const EmployeesPage = () => {
+  const router = useRouter();
+
   const [debouncedSearch, setDebouncedSearch] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
@@ -289,6 +292,7 @@ const EmployeesPage = () => {
                   {employees.map((employee: Employee) => (
                     <TableRow
                       key={employee.id}
+                      onClick={() => router.push(`/employees/${employee.id}`)}
                       className="border-b border-slate-100 bg-white hover:bg-slate-50 transition-colors duration-200"
                     >
                       <TableCell className="px-8 py-5">
@@ -344,18 +348,14 @@ const EmployeesPage = () => {
           <div className="border-t border-slate-200 px-8 py-6 bg-slate-50">
             <div className="flex items-center justify-between">
               <div className="text-sm font-medium text-slate-700">
-                Showing{" "}
+                Page{" "}
                 <span className="font-semibold text-slate-900">
                   {Math.min((currentPage - 1) * meta.per_page + 1, meta.total)}
-                </span>{" "}
-                to{" "}
-                <span className="font-semibold text-slate-900">
-                  {Math.min(currentPage * meta.per_page, meta.total)}
                 </span>{" "}
                 of{" "}
                 <span className="font-semibold text-slate-900">
                   {meta.total}
-                </span>{" "}
+                </span>
                 employees
               </div>
               <div className="flex items-center gap-3">
@@ -370,39 +370,36 @@ const EmployeesPage = () => {
                   Previous
                 </Button>
                 <div className="flex items-center gap-1">
-                  {Array.from(
-                    { length: Math.min(5, meta.totalPages) },
-                    (_, i) => {
-                      let pageNum;
-                      if (meta.totalPages <= 5) {
-                        pageNum = i + 1;
-                      } else if (currentPage <= 3) {
-                        pageNum = i + 1;
-                      } else if (currentPage >= meta.totalPages - 2) {
-                        pageNum = meta.totalPages - 4 + i;
-                      } else {
-                        pageNum = currentPage - 2 + i;
-                      }
-                      return (
-                        <Button
-                          key={pageNum}
-                          variant={
-                            currentPage === pageNum ? "default" : "outline"
-                          }
-                          size="sm"
-                          className={cn(
-                            "h-9 w-9 p-0 font-semibold",
-                            currentPage === pageNum
-                              ? "bg-slate-900 text-white hover:bg-slate-800"
-                              : "border-slate-300 text-slate-700 hover:bg-white",
-                          )}
-                          onClick={() => handlePageChange(pageNum)}
-                        >
-                          {pageNum}
-                        </Button>
-                      );
-                    },
-                  )}
+                  {Array.from({ length: Math.min(5, meta.total) }, (_, i) => {
+                    let pageNum;
+                    if (meta.total <= 5) {
+                      pageNum = i + 1;
+                    } else if (currentPage <= 3) {
+                      pageNum = i + 1;
+                    } else if (currentPage >= meta.total - 2) {
+                      pageNum = meta.total - 4 + i;
+                    } else {
+                      pageNum = currentPage - 2 + i;
+                    }
+                    return (
+                      <Button
+                        key={pageNum}
+                        variant={
+                          currentPage === pageNum ? "default" : "outline"
+                        }
+                        size="sm"
+                        className={cn(
+                          "h-9 w-9 p-0 font-semibold",
+                          currentPage === pageNum
+                            ? "bg-slate-900 text-white hover:bg-slate-800"
+                            : "border-slate-300 text-slate-700 hover:bg-white",
+                        )}
+                        onClick={() => handlePageChange(pageNum)}
+                      >
+                        {pageNum}
+                      </Button>
+                    );
+                  })}
                 </div>
                 <Button
                   variant="outline"

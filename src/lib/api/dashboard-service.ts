@@ -16,6 +16,7 @@ export const dashboardService = {
 
   // Get employee by ID
   getEmployeeById: async (id: string) => {
+    console.log("first");
     const response = await apiClient.get(`/api/v1/employee/${id}`);
     return response.data;
   },

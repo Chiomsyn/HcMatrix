@@ -10,6 +10,26 @@ interface FilterEmployeesParams {
   per_page?: number;
 }
 
+interface DetailsEmployeeParams {
+  full_name: string;
+  address: string;
+  phone_no_nok: string;
+  email: string;
+  image_url: string;
+  department: string;
+  spouse?: string;
+  dob: string;
+  next_of_kin: string;
+  marital_status: string;
+  job_title: string;
+  emp_type: string;
+  start_date?: string;
+  manager?: string;
+  phone?: string;
+  current_salary?: number;
+  tenure?: string;
+}
+
 interface StatCardProps {
   total_employees: number;
   new_hire_count: number;
