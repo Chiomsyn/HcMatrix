@@ -111,7 +111,7 @@ The project is deployed on:
 Live URL:
 
 ```
-https://https://hc-matrix-pied.vercel.app/
+https://hc-matrix-pied.vercel.app/
 ```
 
 ## Key Considerations
