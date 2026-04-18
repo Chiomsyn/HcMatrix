@@ -181,13 +181,16 @@ const LoginPage = () => {
               <p className="text-sm text-gray-600 w-full text-center">
                 Don't have an account?{" "}
                 <Link
-                  href="https://google.com/"
+                  href="https://chiomsyndev.vercel.app/"
                   className="text-pri-main hover:text-blue-800  transition-colors duration-200"
                 >
                   Contact your administrator
                 </Link>
               </p>
             </form>
+
+            <p> Email: hcmut@capital.com</p>
+            <span>Password: password</span>
           </div>
         </div>
 
