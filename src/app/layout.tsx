@@ -17,7 +17,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: HCMatrix Project",
+  title: "HCMatrix Project",
   description: "Simple HR project created by Chiomsyn",
 };
 
